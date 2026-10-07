@@ -1,4 +1,5 @@
 ---
+import "../../styles/card-redesign.css";
 import UxCard from "../UxCard.astro";
 import Icon from "../icons/Icon.astro";
 ---
@@ -9,37 +10,29 @@ import Icon from "../icons/Icon.astro";
   domainClass="d-d"
   title=`Bar Charts Start<br/>at Zero. Always.`
   rule=`<strong>Truncating a bar chart's y-axis turns minor differences into apparent crises.</strong> Bar height encodes quantity: cutting the baseline misrepresents proportions. Line charts can use non-zero baselines to show variance; bar charts cannot. If differences are small, consider a line chart instead.`
+  redesign
 >
-<div class="fr-5 d11-visual">
-<div class="verdict-col">
-<span class="verdict-label label-good"><Icon name="Check" size={13} class="ux-icon" /> Zero baseline</span>
-<div class="flex-box-good-sq">
-<svg viewbox="0 0 55 35" width="100%">
-<line stroke="#EEE" stroke-width="1" x1="8" x2="8" y1="5" y2="30"></line>
-<line stroke="#EEE" stroke-width="1" x1="8" x2="52" y1="30" y2="30"></line>
-<text fill="#999" font-size="3" text-anchor="end" x="6" y="8">102</text>
-<text fill="#999" font-size="3" text-anchor="end" x="6" y="30">0</text>
-<rect fill="#4CAF50" height="3" width="8" x="12" y="27"></rect>
-<rect fill="#4CAF50" height="5" width="8" x="24" y="25"></rect>
-<rect fill="#4CAF50" height="4" width="8" x="36" y="26"></rect>
-<text fill="#999" font-size="3" text-anchor="middle" x="36" y="34">Honest scale</text>
-</svg>
-</div>
-</div>
-<div class="verdict-col">
-<span class="verdict-label label-bad"><Icon name="X" size={13} class="ux-icon" /> Truncated y-axis</span>
-<div class="flex-box-bad-sq">
-<svg viewbox="0 0 55 35" width="100%">
-<line stroke="#EEE" stroke-width="1" x1="8" x2="8" y1="5" y2="30"></line>
-<line stroke="#EEE" stroke-width="1" x1="8" x2="52" y1="30" y2="30"></line>
-<text fill="#999" font-size="3" text-anchor="end" x="6" y="8">102</text>
-<text fill="#999" font-size="3" text-anchor="end" x="6" y="30">98</text>
-<rect fill="#E57373" height="8" width="8" x="12" y="22"></rect>
-<rect fill="#E57373" height="22" width="8" x="24" y="8"></rect>
-<rect fill="#E57373" height="15" width="8" x="36" y="15"></rect>
-<text fill="#999" font-size="3" text-anchor="middle" x="36" y="34">Looks dramatic</text>
-</svg>
-</div>
-</div>
+<div class="baseline-demo">
+  <div class="chart-context"><span>Same data</span><strong>98 <span>vs.</span> 102</strong></div>
+  <div class="chart-pair">
+    <div class="chart-example"><span class="chart-label"><Icon name="Check" size={13} /> From zero</span>
+      <svg viewBox="0 0 100 130" role="img" aria-label="Bars at 98 and 102 on a scale from zero to 120 show a small difference.">
+        <path class="chart-grid" d="M23 19H97 M23 61H97"/>
+        <text x="18" y="23" text-anchor="end">120</text>
+        <rect class="chart-bar honest" x="31" y="34.4" width="23" height="68.6" rx="3"/><rect class="chart-bar honest" x="66" y="31.6" width="23" height="71.4" rx="3"/>
+        <text class="bar-value" x="42.5" y="28" text-anchor="middle">98</text><text class="bar-value" x="77.5" y="25" text-anchor="middle">102</text>
+        <path class="chart-axis" d="M23 103H97"/><text class="baseline-value" x="18" y="107" text-anchor="end">0</text><text x="42.5" y="122" text-anchor="middle">A</text><text x="77.5" y="122" text-anchor="middle">B</text>
+      </svg>
+    </div>
+    <div class="chart-example"><span class="chart-label misleading"><Icon name="X" size={13} /> Zoomed in</span>
+      <svg viewBox="0 0 100 130" role="img" aria-label="The same values on a truncated scale from 96 to 104 exaggerate the difference: the visible second bar is three times taller.">
+        <path class="chart-grid" d="M23 19H97 M23 61H97"/><text x="18" y="23" text-anchor="end">104</text>
+        <rect class="chart-bar distorted" x="31" y="82" width="23" height="21" rx="3"/><rect class="chart-bar distorted" x="66" y="40" width="23" height="63" rx="3"/>
+        <text class="bar-value" x="42.5" y="76" text-anchor="middle">98</text><text class="bar-value" x="77.5" y="34" text-anchor="middle">102</text>
+        <path class="chart-axis" d="M23 103H97"/><text class="baseline-value" x="18" y="107" text-anchor="end">96</text><text x="42.5" y="122" text-anchor="middle">A</text><text x="77.5" y="122" text-anchor="middle">B</text>
+      </svg>
+    </div>
+  </div>
+  <p class="demo-takeaway">A small gap. A very different story.</p>
 </div>
 </UxCard>

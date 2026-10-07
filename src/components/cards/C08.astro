@@ -1,4 +1,5 @@
 ---
+import "../../styles/card-redesign.css";
 import UxCard from "../UxCard.astro";
 import Icon from "../icons/Icon.astro";
 ---
@@ -9,24 +10,17 @@ import Icon from "../icons/Icon.astro";
   domainClass="d-c"
   title=`Chips: Filter or Select,<br/>Not Both at Once`
   rule=`<strong>Chips have two distinct jobs: filtering and input.</strong> Don't mix them on the same surface. Filter chips are toggles. Input chips represent values the user has added. Styling should signal the difference.`
+  redesign
 >
-<div class="fc-6 c08-visual">
-<div class="vis-box">
-<div class="vis-label">Filter chips: current filters</div>
-<div class="chips">
-<div class="chip chip-on">Design <Icon name="X" size={13} class="ux-icon" /></div>
-<div class="chip chip-on">Remote <Icon name="X" size={13} class="ux-icon" /></div>
-<div class="chip chip-off">+ Engineering</div>
-<div class="chip chip-off">+ Product</div>
-</div>
-</div>
-<div class="vis-box">
-<div class="vis-label">Input chips: entered values</div>
-<div class="input-chip-wrap">
-<div class="chip chip-on chip-sm">sarah@co.com <Icon name="X" size={13} class="ux-icon" /></div>
-<div class="chip chip-on chip-sm">mike@co.com <Icon name="X" size={13} class="ux-icon" /></div>
-<div class="text-sm-faded">Add...</div>
-</div>
-</div>
+<div class="chips-demo">
+  <div class="chip-example">
+    <div class="demo-heading"><span>Filter</span><span>Toggle a choice</span></div>
+    <div class="filter-options"><span class="filter-pill selected"><Icon name="Check" size={13} /> Design</span><span class="filter-pill">Engineering</span></div>
+  </div>
+  <div class="chip-example">
+    <div class="demo-heading"><span>Input</span><span>Add a value</span></div>
+    <div class="recipient-field"><span class="recipient-label">Invite teammates</span><div class="recipient-values"><span class="recipient-entry"><span class="recipient-typing" aria-hidden="true">sarah@co.com</span><span class="recipient-pill">sarah@co.com <Icon name="X" size={12} /></span></span><span class="recipient-placeholder">Add email…</span></div></div>
+  </div>
+  <p class="demo-takeaway">Different jobs. Different cues.</p>
 </div>
 </UxCard>

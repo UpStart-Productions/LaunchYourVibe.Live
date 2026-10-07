@@ -1,4 +1,5 @@
 ---
+import "../../styles/card-redesign.css";
 import UxCard from "../UxCard.astro";
 import Icon from "../icons/Icon.astro";
 ---
@@ -9,30 +10,15 @@ import Icon from "../icons/Icon.astro";
   domainClass="a-a"
   title=`Color Alone Is Not<br/>Enough`
   rule=`<strong>Red/green distinctions are invisible to 8% of users.</strong> Always pair color with a second signal: an icon, a label, a pattern, or a shape. This applies to charts, status indicators, form errors, and any state communicated purely through hue.`
+  redesign
 >
-<div class="fc-5 a06-visual">
-<div class="fr-5">
-<div class="verdict-col">
-<span class="verdict-label label-good">Color + icon <Icon name="Check" size={13} class="ux-icon" /></span>
-<div class="flex-good-center">
-<div class="fr-c4-mb3">
-<div class="sq-green"><Icon name="Check" size={13} class="ux-icon" /></div>
-<div class="sq-red"><Icon name="X" size={13} class="ux-icon" /></div>
-<div class="sq-orange">!</div>
-</div>
-</div>
-</div>
-<div class="verdict-col">
-<span class="verdict-label label-bad">Color only <Icon name="X" size={13} class="ux-icon" /></span>
-<div class="flex-bad-center">
-<div class="fr-c4-mb3">
-<div class="dot-green-sm"></div>
-<div class="dot-red-sm"></div>
-<div class="dot-orange-sm"></div>
-</div>
-</div>
-</div>
-</div>
-<div class="text-xxs-muted">1 in 12 men have color vision deficiency</div>
+<div class="signal-demo">
+  <div class="signal-unclear"><span>Color only</span><div class="signal-dots" aria-label="Three unlabeled status colors"><i></i><i></i><i></i></div></div>
+  <div class="signal-list">
+    <div class="signal-row"><span class="signal-icon signal-ready"><Icon name="Check" size={15} /></span><span>Ready to publish</span></div>
+    <div class="signal-row"><span class="signal-icon signal-error"><Icon name="X" size={15} /></span><span>Upload failed</span></div>
+    <div class="signal-row"><span class="signal-icon signal-pending">!</span><span>Needs review</span></div>
+  </div>
+  <p class="demo-takeaway">Add a symbol. Give it a name.</p>
 </div>
 </UxCard>

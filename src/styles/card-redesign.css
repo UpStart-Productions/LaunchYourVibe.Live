@@ -1,0 +1,142 @@
+/* Three-card design study. Scope all changes to the opted-in cards. */
+.card-redesign { --study-accent: var(--deck-color-good-accent); --study-tint: var(--deck-bg-good); }
+.card-redesign[data-card-id="A-06"] { --study-accent: var(--deck-color-brown); --study-tint: var(--deck-bg-warn); }
+.card-redesign[data-card-id="D-11"] { --study-accent: var(--deck-color-data); --study-tint: var(--deck-bg-bad); }
+.card-redesign .card-front,.card-redesign .card-back { border-radius: 14px; }
+.card-redesign .card-header,.card-redesign .back-header { padding: 19px 18px 0; background: var(--deck-bg-white); }
+.card-redesign .domain-tag,.card-redesign .card-number,.card-redesign .back-num,.card-redesign .back-brand { color: var(--study-accent); font-size: var(--deck-text-header-sm); letter-spacing: .045em; }
+.card-redesign .domain-tag { font-family: var(--deck-font-sans); font-weight: 600; text-transform: none; }
+.card-redesign .card-number,.card-redesign .back-num { color: var(--deck-color-secondary); }
+.card-redesign .card-title { padding: 17px 18px 0; font-size: var(--deck-text-display); line-height: 1.18; letter-spacing: -.035em; }
+.card-redesign .card-visual { padding: 18px 18px 8px; justify-content: center; }
+.card-redesign .card-front-footer { border: 0; padding: 0 15px 12px; }
+.card-redesign .card-copy-link { padding: 5px; }
+.card-redesign .back-rule { padding: 20px 18px; font-size: var(--deck-text-md); line-height:1.6; }
+.card-redesign .back-rule strong { font-size:var(--deck-text-3xl); line-height:1.3; letter-spacing:-.025em; }
+.card-redesign .back-footer { border:0; padding:12px 18px; }
+.card-redesign .demo-takeaway { margin:15px 0 0; color:var(--deck-color-secondary); font-size:var(--deck-text-xs); line-height:1.5; }
+.card-redesign .signal-unclear { display:flex; justify-content:space-between; align-items:center; padding:0 2px 14px; font-size:var(--deck-text-xs); color:var(--deck-color-secondary); }
+.card-redesign .signal-dots { display:flex; gap:9px; }
+.card-redesign .signal-dots i { width:10px; height:10px; border-radius:50%; background:var(--deck-color-good); }
+.card-redesign .signal-dots i:nth-child(2) { background:var(--deck-color-bad); }
+.card-redesign .signal-dots i:nth-child(3) { background:var(--deck-color-warn); }
+.card-redesign .signal-list { background:var(--deck-bg-neutral-alt); border-radius:11px; padding:9px 12px; display:grid; gap:2px; }
+.card-redesign .signal-row { display:flex; align-items:center; gap:10px; min-height:39px; font-size:var(--deck-text-sm); font-weight:500; }
+.card-redesign .signal-icon { width:25px; height:25px; display:grid; place-items:center; flex-shrink:0; font-weight:700; font-size:var(--deck-text-sm); }
+.card-redesign .signal-ready { background:var(--deck-bg-good); color:var(--deck-color-good); border-radius:50%; }
+.card-redesign .signal-error { background:var(--deck-bg-bad); color:var(--deck-color-bad); border-radius:6px; }
+.card-redesign .signal-pending { background:var(--deck-bg-warn); color:var(--deck-color-brown); border-radius:6px; }
+.card-redesign .chips-demo { display:grid; gap:20px; }
+.card-redesign .demo-heading { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:10px; font-size:var(--deck-text-xs); }
+.card-redesign .demo-heading span:first-child { font-weight:600; color:var(--deck-color-heading); }
+.card-redesign .demo-heading span:last-child { color:var(--deck-color-secondary); }
+.card-redesign .filter-options { display:flex; gap:5px; }
+.card-redesign .filter-pill { display:flex; align-items:center; gap:4px; padding:8px 9px; border-radius:30px; background:var(--deck-bg-neutral-alt); color:var(--deck-color-secondary); font-size:var(--deck-text-xs); }
+.card-redesign .filter-pill.selected { background:var(--deck-bg-good); color:var(--deck-color-good-strong); font-weight:600; }
+.card-redesign .recipient-field { padding:11px; border:1px solid var(--deck-border-light); border-radius:8px; }
+.card-redesign .recipient-label { font-size:var(--deck-text-xs); font-weight:500; }
+.card-redesign .recipient-values { display:flex; align-items:flex-start; flex-direction:column; gap:8px; margin-top:8px; }
+.card-redesign .recipient-pill { display:flex; align-items:center; gap:7px; padding:4px 6px; border-radius:4px; background:var(--deck-bg-neutral-soft); font-size:var(--deck-text-xs); }
+.card-redesign .recipient-placeholder { color:var(--deck-color-secondary); font-size:var(--deck-text-xs); }
+.card-redesign .chips-demo .demo-takeaway { margin: -7px 0 0; }
+.card-redesign .chart-context { display:flex; justify-content:space-between; align-items:center; margin-bottom:17px; font-size:var(--deck-text-xs); color:var(--deck-color-secondary); }
+.card-redesign .chart-context strong { font-size:var(--deck-text-xl); color:var(--deck-color-heading); letter-spacing:-.025em; }
+.card-redesign .chart-context strong span { font-size:var(--deck-text-xs); color:var(--deck-color-secondary); font-weight:400; margin:0 3px; }
+.card-redesign .chart-pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.card-redesign .chart-label { display:flex; align-items:center; gap:4px; font-size:var(--deck-text-xs); font-weight:600; color:var(--deck-color-good); white-space:nowrap; }
+.card-redesign .chart-label.misleading { color:var(--deck-color-bad); }
+.card-redesign .chart-example > svg { width:100%; margin-top:8px; overflow:visible; font-family:var(--deck-font-sans); }
+.card-redesign .chart-example text { fill:var(--deck-color-secondary); font-size:var(--deck-text-xs); }
+.card-redesign .chart-example .bar-value { fill:var(--deck-color-heading); font-weight:600; }
+.card-redesign .chart-example .baseline-value { fill:var(--deck-color-heading); font-weight:600; }
+.card-redesign .chart-grid { stroke:var(--deck-border-faint); stroke-width:1; }
+.card-redesign .chart-axis { stroke:var(--deck-border-divider); stroke-width:1; }
+.card-redesign .chart-bar.honest { fill:var(--deck-color-good); }
+.card-redesign .chart-bar.distorted { fill:var(--deck-color-bad-soft); }
+.card-redesign .baseline-demo .demo-takeaway { margin-top:9px; }
+
+/* Play once on hover, keyboard focus, or the existing touch viewport trigger.
+   Final examples stay readable at rest; flipping cancels the demonstration. */
+@media (prefers-reduced-motion: no-preference) {
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .signal-dots i,
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .signal-row {
+    animation: study-status-in 189ms ease-out both;
+  }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .signal-dots i:nth-child(1) { animation-delay: 0ms; }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .signal-dots i:nth-child(2) { animation-delay: 180ms; }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .signal-dots i:nth-child(3) { animation-delay: 360ms; }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .signal-row:nth-child(1) { animation-delay: 0ms; }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .signal-row:nth-child(2) { animation-delay: 180ms; }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .signal-row:nth-child(3) { animation-delay: 360ms; }
+
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .filter-pill.selected {
+    animation: study-filter-select 420ms ease-out both;
+  }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .filter-pill.selected svg {
+    animation: study-check-in 126ms 210ms ease-out both;
+  }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .recipient-pill {
+    animation: study-value-in 189ms 1008ms ease-out both;
+  }
+
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .recipient-typing {
+    animation: study-email-type 588ms 357ms steps(12, end) both,
+      study-email-replace 1197ms linear both;
+  }
+
+  .card-redesign .chart-bar {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+  }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .chart-bar {
+    animation: study-bar-rise 850ms cubic-bezier(.2,.7,.3,1) both;
+  }
+  .card-redesign:is(.is-animated, :focus-within):not(.flipped) .bar-value {
+    animation: study-chart-label 850ms ease-out both;
+  }
+}
+@keyframes study-status-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes study-filter-select {
+  0%, 45% { background: var(--deck-bg-neutral-alt); color: var(--deck-color-secondary); }
+  to { background: var(--deck-bg-good); color: var(--deck-color-good-strong); }
+}
+@keyframes study-check-in {
+  from { opacity: 0; transform: scale(.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes study-value-in {
+  from { opacity: 0; transform: scale(.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes study-bar-rise {
+  from { transform: scaleY(.15); }
+  to { transform: scaleY(1); }
+}
+@keyframes study-chart-label {
+  0%, 25% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Reserve the chip's final footprint so the input never jumps while typing. */
+.card-redesign .recipient-entry { position: relative; }
+.card-redesign .recipient-typing {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  font-size: var(--deck-text-xs);
+  line-height: inherit;
+  white-space: nowrap;
+  opacity: 0;
+}
+@keyframes study-email-type {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes study-email-replace {
+  0%, 28% { opacity: 0; }
+  30%, 82% { opacity: 1; }
+  85%, 100% { opacity: 0; }
+}

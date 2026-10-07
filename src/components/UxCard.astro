@@ -10,9 +10,10 @@ interface Props {
   title: string;
   rule: string;
   showPermalink?: boolean;
+  redesign?: boolean;
 }
 
-const { id, domain, domainClass, title, rule, showPermalink = true } = Astro.props;
+const { id, domain, domainClass, title, rule, showPermalink = true, redesign = false } = Astro.props;
 
 const siteOrigin = Astro.site ?? Astro.url;
 const permalink = cardPermalink(id, siteOrigin);
@@ -36,7 +37,7 @@ const sectionId = sectionByDomain[domain] ?? "";
 ---
 
 <div
-  class="card-wrap"
+  class:list={["card-wrap", { "card-redesign": redesign }]}
   data-card-id={id}
   data-section={sectionId}
   data-search={searchText}
