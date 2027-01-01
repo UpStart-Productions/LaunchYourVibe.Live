@@ -17,6 +17,27 @@ const {
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || SITE.url);
 const imageURL = new URL(image, Astro.site || SITE.url);
+
+// The same @id values are used in the schema on heyupstart.com and jeffdenton.com. Keep them in sync.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE.url}/#website`,
+  name: SITE.name,
+  url: SITE.url,
+  publisher: {
+    "@type": "Organization",
+    "@id": "https://heyupstart.com/#organization",
+    name: "UpStart Productions",
+    url: SITE.upstartUrl,
+  },
+  creator: {
+    "@type": "Person",
+    "@id": "https://jeffdenton.com/#person",
+    name: "Jeff Denton",
+    url: "https://jeffdenton.com/",
+  },
+};
 ---
 
 <!doctype html>
@@ -43,6 +64,8 @@ const imageURL = new URL(image, Astro.site || SITE.url);
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#12101f" />
